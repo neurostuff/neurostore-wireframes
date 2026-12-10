@@ -144,7 +144,8 @@ createRoot(rootElement).render(
                 scope: 'openid profile email offline_access',
             }}
         >
-            <BrowserRouter>
+            {/* GitHub Pages serves this demo from /neurostore-wireframes/, so routing hangs off that prefix. */}
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <ThemeProvider theme={theme}>
                     <QueryClientProvider client={queryClient}>
                         <HelmetProvider>

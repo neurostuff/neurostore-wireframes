@@ -119,7 +119,7 @@ const LandingPage = () => {
                         <Box
                             component="img"
                             sx={LandingPageStyles.img}
-                            src="/static/brain-analysis.png"
+                            src={`${import.meta.env.BASE_URL}static/brain-analysis.png`}
                             alt="brain-analysis"
                         />
                     </Box>

@@ -127,7 +127,7 @@ const V9SearchAndIntent = () => {
             {/* 1. Search first. Most arrivals have a query, and the stats say what it will search. */}
             <Box sx={{ textAlign: 'center', paddingTop: '2.5rem', paddingBottom: '2.5rem' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}>
-                    <Box component="img" src="/static/synth.png" alt="" sx={{ width: '52px', height: '52px' }} />
+                    <Box component="img" src={`${import.meta.env.BASE_URL}static/synth.png`} alt="" sx={{ width: '52px', height: '52px' }} />
                     <Typography sx={{ fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-0.025em' }}>
                         Neurosynth
                     </Typography>

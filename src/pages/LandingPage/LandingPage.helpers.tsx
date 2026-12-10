@@ -1,30 +1,30 @@
 export const LOGOS: { logoPath: string; alt: string }[] = [
     {
-        logoPath: '/static/nihlogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/nihlogo.png`,
         alt: 'NIH Logo',
     },
     {
-        logoPath: '/static/utlogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/utlogo.png`,
         alt: 'UT Logo',
     },
     {
-        logoPath: '/static/mcgilllogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/mcgilllogo.png`,
         alt: 'McGill Logo',
     },
     {
-        logoPath: '/static/fiulogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/fiulogo.png`,
         alt: 'FIU Logo',
     },
     {
-        logoPath: '/static/oxfordlogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/oxfordlogo.png`,
         alt: 'Oxford Logo',
     },
     {
-        logoPath: '/static/stanfordlogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/stanfordlogo.png`,
         alt: 'Stanford Logo',
     },
     {
-        logoPath: '/static/origamilogo.png',
+        logoPath: `${import.meta.env.BASE_URL}static/origamilogo.png`,
         alt: 'Origami Labs Logo',
     },
 ];

@@ -1,128 +1,64 @@
-# Introduction
+# Neurosynth Hub — UI wireframes
 
-Welcome to the neurosynth frontend.
+A throwaway UI prototype for the Neurosynth Hub, published so it can be looked at and argued with.
+It answers one question: **what should the Neurosynth Hub look like?**
 
-# Testing
+**Live demo: https://neurostuff.github.io/neurostore-wireframes/**
 
-This repository is being tested using cypress and the react testing library.
-Cypress is utilized for integration testing, while the react testing library is used for unit testing of individual components.
-Cypress bundles other tools with it, such as mocha, sinon and chai.
-In this application, we utilize the additional testing-library/user-event module in order to simulate user events such as typing and clicking.
+Context: [neurostuff/neurostore#2025](https://github.com/neurostuff/neurostore/issues/2025)
 
-### `npm run cy:e2e-headless` or `npm run cy:e2e-browser`
+## Read this before you judge it
 
-Integration tests can be run using the command: npm run cy:e2e-headless or npm run cy:e2e-browser.
+- **Mock data only.** Nothing here talks to a real backend. Every number, study and story is invented.
+- **Logged out only.** Sign-in does not work and is not meant to.
+- **Desktop widths only.** It has not been looked at on a phone.
+- **Throwaway.** This is a reference, not a branch anybody intends to merge. The reasoning is the
+  deliverable; the code is scaffolding.
 
-### `npm test`
+## What to look at
 
-Unit tests can be run using the command: npm run test.
+| Route | What it is |
+|---|---|
+| [`/`](https://neurostuff.github.io/neurostore-wireframes/) | Card index of every prototype below |
+| [`/hub`](https://neurostuff.github.io/neurostore-wireframes/hub) | The Hub crossroads. Variants 9 and 10 are the two in contention; `?v=1..10` reaches the rest |
+| [`/data-stories`](https://neurostuff.github.io/neurostore-wireframes/data-stories) | Gallery of AI-generated dashboards backed by neurostore data |
+| [`/data-stories/contributions-per-institution`](https://neurostuff.github.io/neurostore-wireframes/data-stories/contributions-per-institution) | A data story detail page — deliberately styled nothing like the next one |
+| [`/data-stories/cognitive-construct-atlas`](https://neurostuff.github.io/neurostore-wireframes/data-stories/cognitive-construct-atlas) | the other mock story, to show authors own the whole canvas |
+| [`/agents`](https://neurostuff.github.io/neurostore-wireframes/agents) | Using Neurosynth from a coding agent. **Every command on this page is invented** and needs checking against each tool's own docs |
+| [`/explore`](https://neurostuff.github.io/neurostore-wireframes/explore) | Term search over meta-analyses |
+| [`/landing-proto`](https://neurostuff.github.io/neurostore-wireframes/landing-proto) | The reworked landing page |
 
-# Prettier
+## The open questions
 
-This project uses prettier and eslint in order to enforce uniform coding styles throughout the repo.
-In order to take advantage of these features, you need to install the relevant node modules as specified
-in the package.json devDependencies.
+1. **Hub variant 9 or 10?** 9 is a quiet crossroads on white; 10 is the landing hero carrying the
+   Hub. This is the decision outstanding.
+2. Is "Data stories" redundant in 9/10, appearing both as an intent column and in the carousel below?
+3. Does `autoNIMA` survive? The tile is marked "working name - scope not settled".
+4. Is an iframe sandbox the right containment for community-authored HTML, and is the floating
+   provenance pill enough of a Neurosynth anchor?
+5. The carousel needs a cap. 9 stories is 3 tidy pages; 50 would be 17 pages of dots.
 
-The rules for code styles are specified in the .eslintrc file.
+## Where this came from
 
-This project has been setup and developed using vscode. Please note that other vscode settings may need to
-be applied or will be helpful. In the settings.json, you may need to add the following settings:
+The source is a copy of `compose/neurosynth-frontend` from the
+[neurostore](https://github.com/neurostuff/neurostore) monorepo, on the `2025-hub-prototype` branch.
+It was copied rather than linked so this repo builds on its own. The two TypeScript SDKs under
+`src/` are submodules there and plain files here.
 
+Everything changed for this demo is there so the app can live under a sub-path: `base` and
+`BrowserRouter basename` from `import.meta.env.BASE_URL`, the same prefix on the handful of absolute
+`/static/` and `/config/` URLs, and `404.html` as a copy of `index.html` so deep links survive a
+refresh.
+
+## Running it locally
+
+```bash
+npm ci
+npm run start:dev   # needs .env.dev; see .env.example
 ```
-"editor.formatOnSave": true,
-"[typescriptreact]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-},
-"[typescript]": {
-    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
-},
-"editor.defaultFormatter": "dbaeumer.vscode-eslint",
-"editor.codeActionsOnSave": {
-    "source.fixAll.eslint": true
-}
+
+Or build exactly what GitHub Pages serves:
+
+```bash
+npm run build:pages && npx vite preview --mode pages
 ```
-
-# Getting Started
-
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
-
-In order to get started locally, this project expects the following env config files:
-`.env.dev`
-`.env.staging`
-
-## Available Scripts
-
-In the project directory, you can run:
-
-### `npm run start:dev`
-
-This expects a `.env.dev` file at the root of the project.
-See .env.example for an example .env file.
-
-This should point to the development server.
-
-Runs the app in the development mode with the local development configs.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm run start:staging`
-
-This expects a `.env.staging` file at the root of the project.
-See .env.example for an example .env file.
-
-This should point to the neurosynth staging server to access the backend data.
-
-Runs the app in the development mode with the local development configs.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build:dev`
-
-This expects a `.env.dev` file at the root of the project.
-See .env.example for an example .env file.
-
-Builds the app for production to the `build` folder with the dev configs.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run build:staging`
-
-This expects a `.env.staging` file at the root of the project.
-See .env.example for an example .env file.
-
-Builds the app for production to the `build` folder with the staging configs.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).

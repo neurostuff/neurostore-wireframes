@@ -50,7 +50,7 @@ const FeaturedCard: React.FC<{ story: DataStory }> = ({ story }) => {
                     justifyContent: 'center',
                 }}
             >
-                <Box component="img" src="/static/synth.png" alt="" sx={{ width: '30px', height: '30px' }} />
+                <Box component="img" src={`${import.meta.env.BASE_URL}static/synth.png`} alt="" sx={{ width: '30px', height: '30px' }} />
             </Box>
             <Box sx={{ minWidth: 0 }}>
                 <Typography sx={{ fontWeight: 700, fontSize: '0.98rem', lineHeight: 1.3 }}>{story.title}</Typography>

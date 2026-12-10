@@ -35,7 +35,7 @@ const isBannerDismissed = (bannerId: string): boolean => {
 const useGetBannerConfig = () => {
     return useQuery({
         queryKey: ['bannerConfig'],
-        queryFn: () => axios.get<IBanner[]>('/config/banner.config.json'),
+        queryFn: () => axios.get<IBanner[]>(`${import.meta.env.BASE_URL}config/banner.config.json`),
         select: (res) => res?.data ?? [],
     });
 };

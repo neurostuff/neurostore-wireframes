@@ -1,5 +1,5 @@
 {
-    "name": "neurosynth",
+    "name": "neurostore-wireframes",
     "version": "0.26.0",
     "private": true,
     "scripts": {
@@ -8,6 +8,7 @@
         "build:dev": "vite build --mode dev && npm run prerender -- --mode dev && npm run generate-sitemap -- --mode dev",
         "build:staging": "vite build --mode staging && npm run prerender -- --mode staging && npm run generate-sitemap -- --mode staging",
         "build:prod": "vite build --mode production && npm run prerender -- --mode production && npm run generate-sitemap -- --mode production",
+        "build:pages": "vite build --mode pages && cp dist/index.html dist/404.html && touch dist/.nojekyll",
         "prerender": "node scripts/prerender.mjs",
         "generate-sitemap": "node scripts/generate-sitemap.mjs",
         "test": "vitest run --mode dev",

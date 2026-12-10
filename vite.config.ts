@@ -6,16 +6,25 @@ import { loadEnv } from 'vite';
 export default ({ mode }) => {
     process.env = { ...process.env, ...loadEnv(mode, process.cwd()) };
     const isProduction = process.env.VITE_APP_ENV === 'PROD';
+    // GitHub Pages serves this repo from a sub-path, so every asset URL needs that prefix.
+    const base = process.env.VITE_APP_BASE_PATH || '/';
+    const sentryToken = process.env.VITE_SENTRY_AUTH_TOKEN;
 
     return defineConfig({
+        base,
+
         plugins: [
             react(),
-            sentryVitePlugin({
-                org: 'neurosynth',
-                project: 'javascript-react',
-                authToken: process.env.VITE_SENTRY_AUTH_TOKEN,
-                telemetry: isProduction,
-            }),
+            ...(sentryToken && sentryToken !== 'EXAMPLE'
+                ? [
+                      sentryVitePlugin({
+                          org: 'neurosynth',
+                          project: 'javascript-react',
+                          authToken: sentryToken,
+                          telemetry: isProduction,
+                      }),
+                  ]
+                : []),
         ],
 
         resolve: {
@@ -46,7 +55,8 @@ export default ({ mode }) => {
         },
 
         build: {
-            sourcemap: true,
+            // Source maps are for the real deployments; the Pages demo ships without them.
+            sourcemap: mode !== 'pages',
         },
     });
 };

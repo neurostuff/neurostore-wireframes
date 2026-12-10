@@ -22,7 +22,7 @@ const NavToolbar = (props: INav) => {
                             component="img"
                             sx={NavbarStyles.logo}
                             alt="neurosynth logo"
-                            src="/static/synth.png"
+                            src={`${import.meta.env.BASE_URL}static/synth.png`}
                         />
                         <Typography sx={NavbarStyles.logoText}>neurosynth</Typography>
                     </Box>
