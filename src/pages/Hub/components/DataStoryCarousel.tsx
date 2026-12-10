@@ -10,13 +10,43 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 /**
+ * Ten hues that are far enough apart to tell apart and all sit at a similar weight on white.
+ * A free 0-359 hue off the hash looked worse: it kept landing two cards of the same page a
+ * few degrees apart, which reads as a mistake rather than as two colours.
+ */
+const STORY_HUES = [222, 174, 32, 347, 262, 160, 200, 20, 292, 88];
+
+/** FNV-1a. Any decent avalanche would do; the %360 on a weak hash clustered badly. */
+const hashTitle = (title: string): number => {
+    let hash = 0x811c9dc5;
+    for (const character of title) {
+        hash ^= character.charCodeAt(0);
+        hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    return hash;
+};
+
+/**
+ * A stable hue per story, picked from the palette by its title.
+ *
+ * It carries no meaning — it is identity, not category. Two stories about anxiety will land
+ * on unrelated hues, and a retitled story changes colour. That is the deal: the colour makes
+ * a card recognisable at a glance in a moving carousel, and claims nothing beyond that. With
+ * ten hues and more than ten stories, two cards sharing one is a matter of time; nothing
+ * breaks when they do, because nothing reads the colour as data.
+ */
+const storyHue = (title: string): number => STORY_HUES[hashTitle(title) % STORY_HUES.length];
+
+/**
  * Text-only data story card: no thumbnail, because a generated picture tells a reader
- * nothing. No accent border either — nine cards each striped a different colour read as a
- * legend the reader has to decode, when the only distinction that carries meaning is
- * curated vs community, and the badge already says that.
+ * nothing. Its colour comes from its title instead — see storyHue for what that does and
+ * does not mean.
  */
 const CarouselStoryCard: React.FC<{ story: DataStory }> = ({ story }) => {
     const navigate = useNavigate();
+    const hue = storyHue(story.title);
+    /** Dark enough to read as text on the card's own wash. */
+    const ink = `hsl(${hue}, 52%, 27%)`;
 
     return (
         <Paper
@@ -26,25 +56,29 @@ const CarouselStoryCard: React.FC<{ story: DataStory }> = ({ story }) => {
                 // No height: 100% here. The card is a grid item, so stretch already fills the
                 // row; a percentage height made the row size to the card and the card to the
                 // row, which resolved short and clipped the byline off the bottom.
+                // The colour is the card itself — a wash, its border and its title — rather
+                // than a stripe laid on top of a white card. Same identity, no furniture.
                 padding: '1.15rem 1.25rem 1rem',
                 borderRadius: '14px',
-                border: '1px solid rgba(0,0,0,0.09)',
-                backgroundColor: '#fff',
+                border: `1px solid hsl(${hue}, 45%, 83%)`,
+                backgroundColor: `hsl(${hue}, 68%, 95.5%)`,
                 cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.5rem',
                 transition: 'border-color 160ms, box-shadow 160ms, transform 160ms',
                 '&:hover': {
-                    borderColor: 'rgba(0,0,0,0.2)',
-                    boxShadow: '0 10px 28px rgba(16, 32, 48, 0.09)',
+                    borderColor: `hsl(${hue}, 48%, 68%)`,
+                    boxShadow: '0 10px 28px rgba(16, 32, 48, 0.14)',
                     transform: 'translateY(-3px)',
                 },
             }}
         >
             <ProvenanceBadge story={story} />
 
-            <Typography sx={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.35, letterSpacing: '-0.01em' }}>
+            <Typography
+                sx={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.35, letterSpacing: '-0.01em', color: ink }}
+            >
                 {story.title}
             </Typography>
 
@@ -106,8 +140,15 @@ const SLIDE_MS = 650;
  * clone animates like any other, then the transition is switched off for one frame while the
  * index resets to 0, so the wrap is invisible. Pauses on hover — a card you are reading
  * should not slide out from under the cursor.
+ *
+ * `tone` only moves the page dots. The cards stay white on either background: on the blue
+ * hero they read as physical cards laid on it, which is the effect we want, and a second
+ * dark card style would be a whole visual language to maintain for one variant.
  */
-export const StoryCarousel: React.FC<{ stories: DataStory[] }> = ({ stories }) => {
+export const StoryCarousel: React.FC<{ stories: DataStory[]; tone?: 'light' | 'dark' }> = ({
+    stories,
+    tone = 'light',
+}) => {
     const pageCount = Math.ceil(stories.length / PER_PAGE);
     const pages = Array.from({ length: pageCount }, (_, page) => stories.slice(page * PER_PAGE, (page + 1) * PER_PAGE));
     /** The clone that makes the wrap seamless. */
@@ -192,7 +233,14 @@ export const StoryCarousel: React.FC<{ stories: DataStory[] }> = ({ stories }) =
                                 height: '7px',
                                 borderRadius: '999px',
                                 cursor: 'pointer',
-                                backgroundColor: active ? 'primary.main' : 'rgba(0,0,0,0.18)',
+                                backgroundColor:
+                                    tone === 'dark'
+                                        ? active
+                                            ? 'rgba(255,255,255,0.92)'
+                                            : 'rgba(255,255,255,0.3)'
+                                        : active
+                                          ? 'primary.main'
+                                          : 'rgba(0,0,0,0.18)',
                                 transition: 'width 300ms, background-color 300ms',
                             }}
                         />

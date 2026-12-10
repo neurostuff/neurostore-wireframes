@@ -20,16 +20,56 @@ import V8FlatGrid from './variants/V8FlatGrid';
 import V9SearchAndIntent from './variants/V9SearchAndIntent';
 
 export const HUB_VARIANTS: VariantDefinition[] = [
-    { id: 1, name: 'Search portal', thesis: 'Most arrivals have a query. Lead with the box, everything else is secondary.' },
-    { id: 2, name: 'Gallery led', thesis: 'Showing finished work sells the platform better than describing its tools.' },
-    { id: 3, name: 'Lens rail', thesis: 'The Hub is a console. A persistent rail scales to many lenses — and replaces the navbar.' },
-    { id: 4, name: 'Intent columns', thesis: 'Naming the intent out loud is what stops six destinations overwhelming someone.' },
-    { id: 5, name: 'Editorial feed', thesis: 'A publication, not a directory. Recency and narrative do the orienting.' },
-    { id: 6, name: 'Map led', thesis: 'A brain is the fastest possible statement of what this site is; tools hang off it.' },
-    { id: 7, name: 'Conversational', thesis: 'No search box at all — someone who does not know the data cannot write a query yet.' },
-    { id: 8, name: 'Flat grid (control)', thesis: 'No grouping, no search, no framing. If this reads fine, the others are over-built.' },
-    { id: 9, name: 'Search + intent', thesis: 'A quiet crossroads on white: search on top, three intent groups, data stories in a carousel below.' },
-    { id: 10, name: 'Landing hero + intent (working)', thesis: 'The Hub IS the landing page: dark hero and spinning brain, intent columns where the buttons were, all in one viewport.' },
+    {
+        id: 1,
+        name: 'Search portal',
+        thesis: 'Most arrivals have a query. Lead with the box, everything else is secondary.',
+    },
+    {
+        id: 2,
+        name: 'Gallery led',
+        thesis: 'Showing finished work sells the platform better than describing its tools.',
+    },
+    {
+        id: 3,
+        name: 'Lens rail',
+        thesis: 'The Hub is a console. A persistent rail scales to many lenses — and replaces the navbar.',
+    },
+    {
+        id: 4,
+        name: 'Intent columns',
+        thesis: 'Naming the intent out loud is what stops six destinations overwhelming someone.',
+    },
+    {
+        id: 5,
+        name: 'Editorial feed',
+        thesis: 'A publication, not a directory. Recency and narrative do the orienting.',
+    },
+    {
+        id: 6,
+        name: 'Map led',
+        thesis: 'A brain is the fastest possible statement of what this site is; tools hang off it.',
+    },
+    {
+        id: 7,
+        name: 'Conversational',
+        thesis: 'No search box at all — someone who does not know the data cannot write a query yet.',
+    },
+    {
+        id: 8,
+        name: 'Flat grid (control)',
+        thesis: 'No grouping, no search, no framing. If this reads fine, the others are over-built.',
+    },
+    {
+        id: 9,
+        name: 'Search + intent',
+        thesis: 'A quiet crossroads on white: search on top, three intent groups, data stories in a carousel below.',
+    },
+    {
+        id: 10,
+        name: 'Landing hero + intent (working)',
+        thesis: 'The Hub IS the landing page: dark hero and spinning brain, intent columns where the buttons were, data stories on the same blue slab.',
+    },
 ];
 
 const VARIANT_COMPONENTS: Record<number, React.FC> = {

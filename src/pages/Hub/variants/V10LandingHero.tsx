@@ -10,9 +10,10 @@
  * search, what the database holds, and what they can do with it. The brain owns the right
  * half and says nothing — it is there to be recognised, not read.
  *
- * Below the fold the page continues as the landing page always did: data stories, the
- * publication, the capability cards, the comparison and the sponsors. The claim is that the
- * Hub replaces the landing page's hero, not the rest of the page.
+ * The data stories carousel stays inside the blue slab, directly under the two halves, so
+ * the hero's offer is complete before the page changes colour. Below it the page continues
+ * as the landing page always did: the publication, the capability cards, the comparison and
+ * the sponsors. The claim is that the Hub replaces the landing page's hero, not the rest.
  */
 import { Search } from '@mui/icons-material';
 import { Autocomplete, Box, InputAdornment, TextField, Typography } from '@mui/material';
@@ -97,10 +98,19 @@ const HeroColumn: React.FC<{ section: (typeof HUB_SECTIONS)[number] }> = ({ sect
                     <DestinationIcon icon={section.primary.icon} fontSize="small" />
                 </Box>
                 <Box sx={{ minWidth: 0 }}>
-                    <Typography sx={{ color: 'primary.contrastText', fontWeight: 700, fontSize: '0.85rem', lineHeight: 1.35 }}>
+                    <Typography
+                        sx={{ color: 'primary.contrastText', fontWeight: 700, fontSize: '0.85rem', lineHeight: 1.35 }}
+                    >
                         {section.primary.label}
                     </Typography>
-                    <Typography sx={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.75rem', lineHeight: 1.45, marginTop: '0.15rem' }}>
+                    <Typography
+                        sx={{
+                            color: 'rgba(255,255,255,0.72)',
+                            fontSize: '0.75rem',
+                            lineHeight: 1.45,
+                            marginTop: '0.15rem',
+                        }}
+                    >
                         {section.primary.short}
                     </Typography>
                 </Box>
@@ -178,195 +188,228 @@ const V10LandingHero = () => {
 
     return (
         <Box>
-            {/* SECTION ONE — one viewport, no scrolling. */}
+            {/* SECTION ONE — the whole blue slab: search and brain on one row, the data
+                stories carousel beneath them. */}
             <Box
                 sx={{
-                    height: `calc(100vh - ${NAVBAR_HEIGHT}px)`,
-                    minHeight: '720px',
                     backgroundColor: 'primary.main',
                     display: 'flex',
-                    alignItems: 'stretch',
+                    flexDirection: 'column',
                 }}
             >
-                {/* Left: everything you read. */}
+                {/* A whole viewport, deliberately: the hero owns the first screen and the
+                    carousel begins below the fold. The slack this leaves under the intent
+                    columns is the cost of that, not an accident. */}
                 <Box
                     sx={{
-                        flex: '1 1 62%',
-                        minWidth: 0,
+                        height: `calc(100vh - ${NAVBAR_HEIGHT}px)`,
+                        minHeight: '720px',
                         display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'center',
-                        paddingLeft: '6vw',
-                        paddingRight: '2.5rem',
-                        // Clears the variant switcher while this is still a prototype.
-                        paddingBottom: '3rem',
+                        alignItems: 'stretch',
                     }}
                 >
-                    <Typography
-                        variant="h1"
-                        sx={{
-                            color: 'primary.contrastText',
-                            fontWeight: 800,
-                            fontSize: '2rem',
-                            letterSpacing: '-0.02em',
-                            lineHeight: 1.2,
-                        }}
-                    >
-                        Welcome to neurosynth
-                    </Typography>
-                    <Typography variant="h5" color="primary.contrastText" sx={{ mt: 0.5, mb: 2, opacity: 0.9 }}>
-                        A free and open platform for neuroimaging meta-analysis
-                    </Typography>
-
+                    {/* Left: everything you read. */}
                     <Box
-                        component="form"
-                        onSubmit={(event: FormEvent) => {
-                            event.preventDefault();
-                            goToSearch(searchQuery);
+                        sx={{
+                            flex: '1 1 62%',
+                            minWidth: 0,
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'center',
+                            paddingLeft: '6vw',
+                            paddingRight: '2.5rem',
+                            paddingBottom: '2rem',
                         }}
                     >
-                        <Autocomplete
-                            freeSolo
-                            options={ONVOC_SEARCH_OPTIONS}
-                            inputValue={searchQuery}
-                            onInputChange={(_event, value) => setSearchQuery(value)}
-                            onChange={(_event, value) => {
-                                if (value == null) return;
-                                setSearchQuery(value);
-                                goToSearch(value);
+                        <Typography
+                            variant="h1"
+                            sx={{
+                                color: 'primary.contrastText',
+                                fontWeight: 800,
+                                fontSize: '2rem',
+                                letterSpacing: '-0.02em',
+                                lineHeight: 1.2,
                             }}
-                            renderInput={(params) => (
-                                <TextField
-                                    {...params}
-                                    fullWidth
-                                    placeholder="Search for brain maps, tasks, or terms…"
-                                    inputProps={{ ...params.inputProps, 'aria-label': 'Search brain maps' }}
-                                    InputProps={{
-                                        ...params.InputProps,
-                                        startAdornment: (
-                                            <>
-                                                <InputAdornment position="start">
-                                                    <Search sx={{ color: 'primary.main' }} />
-                                                </InputAdornment>
-                                                {params.InputProps.startAdornment}
-                                            </>
-                                        ),
-                                    }}
-                                    sx={{
-                                        backgroundColor: 'common.white',
-                                        borderRadius: 1.5,
-                                        boxShadow: '0 10px 30px rgba(0, 40, 70, 0.18)',
-                                        '& .MuiOutlinedInput-root': {
-                                            borderRadius: 1.5,
-                                            fontSize: '1.05rem',
+                        >
+                            Welcome to neurosynth
+                        </Typography>
+                        <Typography variant="h5" color="primary.contrastText" sx={{ mt: 0.5, mb: 2, opacity: 0.9 }}>
+                            A free and open platform for neuroimaging meta-analysis
+                        </Typography>
+
+                        <Box
+                            component="form"
+                            onSubmit={(event: FormEvent) => {
+                                event.preventDefault();
+                                goToSearch(searchQuery);
+                            }}
+                        >
+                            <Autocomplete
+                                freeSolo
+                                options={ONVOC_SEARCH_OPTIONS}
+                                inputValue={searchQuery}
+                                onInputChange={(_event, value) => setSearchQuery(value)}
+                                onChange={(_event, value) => {
+                                    if (value == null) return;
+                                    setSearchQuery(value);
+                                    goToSearch(value);
+                                }}
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        fullWidth
+                                        placeholder="Search for brain maps, tasks, or terms…"
+                                        inputProps={{ ...params.inputProps, 'aria-label': 'Search brain maps' }}
+                                        InputProps={{
+                                            ...params.InputProps,
+                                            startAdornment: (
+                                                <>
+                                                    <InputAdornment position="start">
+                                                        <Search sx={{ color: 'primary.main' }} />
+                                                    </InputAdornment>
+                                                    {params.InputProps.startAdornment}
+                                                </>
+                                            ),
+                                        }}
+                                        sx={{
                                             backgroundColor: 'common.white',
-                                            '& fieldset': { borderColor: 'transparent' },
-                                            '&:hover fieldset': { borderColor: 'transparent' },
-                                            '&.Mui-focused fieldset': { borderColor: 'rgba(255,255,255,0.55)' },
-                                        },
-                                    }}
-                                />
-                            )}
-                        />
-                    </Box>
+                                            borderRadius: 1.5,
+                                            boxShadow: '0 10px 30px rgba(0, 40, 70, 0.18)',
+                                            '& .MuiOutlinedInput-root': {
+                                                borderRadius: 1.5,
+                                                fontSize: '1.05rem',
+                                                backgroundColor: 'common.white',
+                                                '& fieldset': { borderColor: 'transparent' },
+                                                '&:hover fieldset': { borderColor: 'transparent' },
+                                                '&.Mui-focused fieldset': { borderColor: 'rgba(255,255,255,0.55)' },
+                                            },
+                                        }}
+                                    />
+                                )}
+                            />
+                        </Box>
 
-                    {/* Stats sit directly under the search: they say what you are searching
+                        {/* Stats sit directly under the search: they say what you are searching
                         before you type. */}
-                    <Box sx={{ display: 'flex', gap: '2.25rem', marginTop: '1.4rem', flexWrap: 'wrap' }}>
-                        {HUB_STATS.map((stat) => (
-                            <Box key={stat.label}>
-                                <Typography
-                                    sx={{ color: 'primary.contrastText', fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.1 }}
-                                >
-                                    {stat.value}
-                                </Typography>
-                                <Typography
-                                    sx={{
-                                        color: 'rgba(255,255,255,0.6)',
-                                        fontSize: '0.68rem',
-                                        textTransform: 'uppercase',
-                                        letterSpacing: '0.08em',
-                                    }}
-                                >
-                                    {stat.label}
-                                </Typography>
-                            </Box>
-                        ))}
-                    </Box>
+                        <Box sx={{ display: 'flex', gap: '2.25rem', marginTop: '1.4rem', flexWrap: 'wrap' }}>
+                            {HUB_STATS.map((stat) => (
+                                <Box key={stat.label}>
+                                    <Typography
+                                        sx={{
+                                            color: 'primary.contrastText',
+                                            fontSize: '1.4rem',
+                                            fontWeight: 700,
+                                            lineHeight: 1.1,
+                                        }}
+                                    >
+                                        {stat.value}
+                                    </Typography>
+                                    <Typography
+                                        sx={{
+                                            color: 'rgba(255,255,255,0.6)',
+                                            fontSize: '0.68rem',
+                                            textTransform: 'uppercase',
+                                            letterSpacing: '0.08em',
+                                        }}
+                                    >
+                                        {stat.label}
+                                    </Typography>
+                                </Box>
+                            ))}
+                        </Box>
 
-                    {/* The gap is the point: the search and the columns are two separate offers,
+                        {/* The gap is the point: the search and the columns are two separate offers,
                         and running them together would read as one crowded block. */}
-                    <Box
-                        sx={{
-                            display: 'grid',
-                            gridAutoFlow: 'column',
-                            // minmax(0, 1fr), not 1fr: the nowrap-free labels still have a wide
-                            // min-content, and plain 1fr lets the busier columns steal width
-                            // from the third until it is visibly narrower.
-                            gridAutoColumns: 'minmax(0, 1fr)',
-                            gridTemplateRows: 'auto auto auto',
-                            columnGap: '1.5rem',
-                            rowGap: '0.55rem',
-                            marginTop: '3.5rem',
-                        }}
-                    >
-                        {HUB_SECTIONS.map((section) => (
-                            <Fragment key={section.id}>
-                                <HeroColumn section={section} />
-                            </Fragment>
-                        ))}
+                        <Box
+                            sx={{
+                                display: 'grid',
+                                gridAutoFlow: 'column',
+                                // minmax(0, 1fr), not 1fr: the nowrap-free labels still have a wide
+                                // min-content, and plain 1fr lets the busier columns steal width
+                                // from the third until it is visibly narrower.
+                                gridAutoColumns: 'minmax(0, 1fr)',
+                                gridTemplateRows: 'auto auto auto',
+                                columnGap: '1.5rem',
+                                rowGap: '0.55rem',
+                                marginTop: '3.5rem',
+                            }}
+                        >
+                            {HUB_SECTIONS.map((section) => (
+                                <Fragment key={section.id}>
+                                    <HeroColumn section={section} />
+                                </Fragment>
+                            ))}
+                        </Box>
                     </Box>
-                </Box>
 
-                {/* Right: the brain, and nothing to read. Inset top and bottom rather than run
+                    {/* Right: the brain, and nothing to read. Inset top and bottom rather than run
                     full height — a black slab the full depth of the viewport reads as a second
                     page stuck to the side of the first. */}
+                    <Box
+                        sx={{
+                            flex: '0 0 38%',
+                            alignSelf: 'center',
+                            height: 'min(60vh, 520px)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            backgroundColor: '#000',
+                            borderTopLeftRadius: '200px',
+                            borderBottomLeftRadius: '200px',
+                            paddingLeft: '4rem',
+                            overflow: 'hidden',
+                        }}
+                    >
+                        <Box
+                            sx={{
+                                width: '80%',
+                                '& .MuiTypography-root': { color: 'common.white', fontSize: '1.2rem', fontWeight: 500 },
+                                '& a': { color: 'common.white !important', fontWeight: 700, fontSize: '1.2rem' },
+                            }}
+                        >
+                            <LandingExploreCarousel variant="fillWidth" />
+                        </Box>
+                    </Box>
+                </Box>
+
+                {/* Still the blue slab, and seamlessly so: no rule, no tint, nothing to mark
+                    where the hero ends. The carousel is simply more of the same surface. */}
                 <Box
                     sx={{
-                        flex: '0 0 38%',
-                        alignSelf: 'center',
-                        height: 'min(68%, 520px)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: '#000',
-                        borderTopLeftRadius: '200px',
-                        borderBottomLeftRadius: '200px',
-                        paddingLeft: '4rem',
-                        overflow: 'hidden',
+                        padding: '1.5rem 6vw 3.5rem',
                     }}
                 >
                     <Box
                         sx={{
-                            width: '80%',
-                            '& .MuiTypography-root': { color: 'common.white', fontSize: '1.2rem', fontWeight: 500 },
-                            '& a': { color: 'common.white !important', fontWeight: 700, fontSize: '1.2rem' },
+                            display: 'flex',
+                            alignItems: 'baseline',
+                            justifyContent: 'space-between',
+                            marginBottom: '1.25rem',
                         }}
                     >
-                        <LandingExploreCarousel variant="fillWidth" />
-                    </Box>
-                </Box>
-            </Box>
-
-            {/* SECTION TWO — below the fold, on white, deliberately a separate page beat. */}
-            <Box sx={{ maxWidth: '1100px', margin: '0 auto', padding: '3.5rem 0 2.5rem' }}>
-                <Box
-                    sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '1.25rem' }}
-                >
-                    <Box>
-                        <Typography sx={{ fontSize: '1.4rem', fontWeight: 800 }}>Data stories</Typography>
-                        <Typography sx={{ fontSize: '0.9rem', color: 'text.secondary' }}>
-                            Interactive dashboards built on this database. {stories.length} published so far.
+                        <Box>
+                            <Typography sx={{ fontSize: '1.4rem', fontWeight: 800, color: 'primary.contrastText' }}>
+                                Data stories
+                            </Typography>
+                            <Typography sx={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.72)' }}>
+                                Interactive dashboards built on this database. {stories.length} published so far.
+                            </Typography>
+                        </Box>
+                        <Typography
+                            onClick={() => navigate('/data-stories')}
+                            sx={{
+                                cursor: 'pointer',
+                                color: 'primary.contrastText',
+                                fontSize: '0.9rem',
+                                fontWeight: 600,
+                                '&:hover': { textDecoration: 'underline' },
+                            }}
+                        >
+                            All data stories →
                         </Typography>
                     </Box>
-                    <Typography
-                        onClick={() => navigate('/data-stories')}
-                        sx={{ cursor: 'pointer', color: 'primary.main', fontSize: '0.9rem', fontWeight: 600 }}
-                    >
-                        All data stories →
-                    </Typography>
+                    <StoryCarousel stories={stories} tone="dark" />
                 </Box>
-                <StoryCarousel stories={stories} />
             </Box>
 
             {/* SECTIONS THREE AND ON — the rest of the landing page, unchanged. */}
