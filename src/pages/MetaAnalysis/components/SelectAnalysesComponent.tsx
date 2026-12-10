@@ -1,0 +1,141 @@
+import { Box, ListItem, ListItemText } from '@mui/material';
+import { EPropertyType } from 'components/EditMetadata/EditMetadata.types';
+import NeurosynthAutocomplete from 'components/NeurosynthAutocomplete/NeurosynthAutocomplete';
+import NeurosynthTableStyles from 'components/NeurosynthTable/NeurosynthTable.styles';
+import { useGetAnnotationById } from 'hooks';
+import { NoteCollectionReturn } from 'neurostore-typescript-sdk';
+import { useEffect, useMemo, useRef } from 'react';
+import {
+    IAlgorithmSelection,
+    IAnalysesSelection,
+} from 'pages/MetaAnalysis/components/CreateMetaAnalysisSpecificationDialogBase.types';
+import { isMultiGroupAlgorithm, selectedReferenceDatasetIsDefaultDataset } from './SelectAnalysesComponent.helpers';
+import { DEFAULT_REFERENCE_DATASETS } from './SelectAnalysesComponent.types';
+import SelectAnalysesComponentTable from './SelectAnalysesComponentTable';
+import SelectAnalysesStringValue from './SelectAnalysesStringValue';
+import { noteKeyObjToArr } from 'components/HotTables/HotTables.utils';
+
+const SelectAnalysesComponent = (props: {
+    annotationId: string;
+    selectedValue: IAnalysesSelection;
+    onSelectValue: (value: IAnalysesSelection) => void;
+    algorithm: IAlgorithmSelection;
+}) => {
+    const { annotationId, selectedValue, onSelectValue, algorithm } = props;
+    const { data: annotation } = useGetAnnotationById(annotationId);
+
+    // we need some notion of "touched" in order to know if the input is being seen for the first time (so we can set some default value)
+    // versus the input being cleared (in which case we dont do anything)
+    const selectionOccurred = useRef<boolean>(false);
+
+    useEffect(() => {
+        if (selectedValue.selectionKey) {
+            selectionOccurred.current = true;
+            return;
+        } else if (!selectionOccurred.current && 'included' in (annotation?.note_keys || {})) {
+            const initialVal: IAnalysesSelection = {
+                selectionKey: 'included',
+                type: EPropertyType.BOOLEAN,
+                selectionValue: true,
+            };
+
+            if (isMultiGroupAlgorithm(algorithm?.estimator)) {
+                initialVal.referenceDataset = DEFAULT_REFERENCE_DATASETS[0].id;
+            }
+
+            onSelectValue(initialVal);
+            selectionOccurred.current = true;
+        }
+    }, [selectedValue.selectionKey, annotation, onSelectValue, selectionOccurred, algorithm?.estimator]);
+
+    const options = useMemo(() => {
+        return noteKeyObjToArr(annotation?.note_keys)
+            .map(({ key, type }) => ({
+                selectionKey: key,
+                type,
+                selectionValue: undefined,
+                referenceDataset: undefined,
+            }))
+            .filter((x) => x.type === EPropertyType.BOOLEAN || x.type === EPropertyType.STRING);
+    }, [annotation?.note_keys]);
+
+    const stringInclusionColSelected = selectedValue?.type === EPropertyType.STRING;
+    const showInclusionSummary = stringInclusionColSelected
+        ? !!selectedValue?.selectionValue
+        : !!selectedValue?.selectionKey;
+
+    const handleSelectColumn = (newVal: IAnalysesSelection | undefined) => {
+        if (newVal?.selectionKey === selectedValue.selectionKey) return; // we selected the same option that is already selected
+
+        const referenceDatasetIsNowInvalid = !selectedReferenceDatasetIsDefaultDataset(selectedValue.referenceDataset);
+        if (!newVal) {
+            onSelectValue({
+                selectionKey: undefined,
+                type: undefined,
+                selectionValue: undefined,
+                referenceDataset: referenceDatasetIsNowInvalid ? undefined : selectedValue.referenceDataset,
+            });
+            return;
+        }
+
+        const update: IAnalysesSelection = {
+            selectionKey: newVal.selectionKey,
+            type: newVal.type,
+            selectionValue: newVal.type === EPropertyType.BOOLEAN ? true : undefined,
+            referenceDataset: referenceDatasetIsNowInvalid ? undefined : selectedValue.referenceDataset,
+        };
+        onSelectValue(update);
+    };
+
+    return (
+        <Box sx={{ marginBottom: '3rem' }}>
+            <NeurosynthAutocomplete
+                label="Inclusion Column"
+                shouldDisable={false}
+                isOptionEqualToValue={(option, value) => option?.selectionKey === value?.selectionKey}
+                value={selectedValue?.selectionKey ? selectedValue : undefined}
+                size="medium"
+                inputPropsSx={{
+                    color: NeurosynthTableStyles[selectedValue?.type || EPropertyType.NONE],
+                }}
+                required={false}
+                renderOption={(params, option) => (
+                    <ListItem {...params} key={option.selectionKey}>
+                        <ListItemText
+                            sx={{
+                                color: NeurosynthTableStyles[option.type || EPropertyType.NONE],
+                            }}
+                            primary={option?.selectionKey || ''}
+                        />
+                    </ListItem>
+                )}
+                getOptionLabel={(option) => option?.selectionKey || ''}
+                onChange={(_event, newVal, _reason) => handleSelectColumn(newVal || undefined)}
+                options={options}
+            />
+            {stringInclusionColSelected && (
+                <Box
+                    sx={{
+                        paddingTop: '1rem',
+                    }}
+                >
+                    <SelectAnalysesStringValue
+                        annotationId={annotationId}
+                        selectedValue={selectedValue}
+                        onSelectValue={(newVal) => onSelectValue(newVal)}
+                    />
+                </Box>
+            )}
+            {showInclusionSummary && (
+                <Box sx={{ marginTop: '1rem' }}>
+                    <SelectAnalysesComponentTable
+                        selectedValue={selectedValue}
+                        allNotes={annotation?.notes as NoteCollectionReturn[] | undefined}
+                    />
+                </Box>
+            )}
+        </Box>
+    );
+};
+
+export default SelectAnalysesComponent;

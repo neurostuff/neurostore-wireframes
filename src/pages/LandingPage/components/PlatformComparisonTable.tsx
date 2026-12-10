@@ -1,0 +1,95 @@
+import { Check, Close } from '@mui/icons-material';
+import { Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import PlatformComparisonTableStyles from './PlatformComparisonTable.styles';
+
+const PlatformComparisonTable = () => {
+    return (
+        <>
+            <TableContainer>
+                <Table>
+                    <TableHead>
+                        <TableRow>
+                            <TableCell sx={[PlatformComparisonTableStyles.cellRowHeader]}>Features</TableCell>
+                            <TableCell sx={[PlatformComparisonTableStyles.cellColHeader, { fontWeight: 'bold' }]}>
+                                neurosynth
+                            </TableCell>
+                            {/* PROTOTYPE (#2025): the platform is just "neurosynth" now, so the
+                                column it is compared against has to name the legacy site explicitly. */}
+                            <TableCell sx={PlatformComparisonTableStyles.cellColHeader}>
+                                neurosynth.org (legacy)
+                            </TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        <TableRow sx={{ backgroundColor: 'secondary.dark' }}>
+                            <TableCell sx={PlatformComparisonTableStyles.cellRowHeader}>Large study database</TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                        </TableRow>
+                        <TableRow>
+                            <TableCell sx={PlatformComparisonTableStyles.cellRowHeader}>
+                                Browser based workflow
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                        </TableRow>
+                        <TableRow sx={{ backgroundColor: 'secondary.dark' }}>
+                            <TableCell sx={PlatformComparisonTableStyles.cellRowHeader}>Editable studies</TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Close sx={[PlatformComparisonTableStyles.cellIcon, { color: 'error.dark' }]} />
+                            </TableCell>
+                        </TableRow>
+                        <TableRow>
+                            <TableCell sx={PlatformComparisonTableStyles.cellRowHeader}>
+                                Filterable/Selectable studies
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Close sx={[PlatformComparisonTableStyles.cellIcon, { color: 'error.dark' }]} />
+                            </TableCell>
+                        </TableRow>
+                        <TableRow sx={{ backgroundColor: 'secondary.dark' }}>
+                            <TableCell sx={PlatformComparisonTableStyles.cellRowHeader}>
+                                Multiple fMRI Meta-Analysis Algorithms
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Close sx={[PlatformComparisonTableStyles.cellIcon, { color: 'error.dark' }]} />
+                            </TableCell>
+                        </TableRow>
+                        <TableRow>
+                            <TableCell sx={PlatformComparisonTableStyles.cellRowHeader}>
+                                Image Based Meta-Analysis (IBMA)
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Check sx={[PlatformComparisonTableStyles.cellIcon, { color: 'success.main' }]} />*
+                            </TableCell>
+                            <TableCell sx={PlatformComparisonTableStyles.cell}>
+                                <Close sx={[PlatformComparisonTableStyles.cellIcon, { color: 'error.dark' }]} />
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            </TableContainer>
+
+            <Box sx={{ marginTop: '2rem', color: 'white', textAlign: 'start' }}>*On the roadmap to be implemented</Box>
+        </>
+    );
+};
+
+export default PlatformComparisonTable;

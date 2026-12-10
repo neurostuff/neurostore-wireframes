@@ -1,0 +1,125 @@
+import { vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import DynamicFormKwargInput from './DynamicFormKwargInput';
+
+vi.mock('components/NeurosynthTable/NeurosynthTable');
+vi.mock('components/EditMetadata/AddMetadataRow');
+
+describe('DynamicFormKwargInput Component', () => {
+    const mockOnUpdate = vi.fn();
+
+    it('should render', async () => {
+        render(
+            <DynamicFormKwargInput
+                parameterName="**kwargs"
+                parameter={{
+                    type: null,
+                    description: 'test-description',
+                    default: null,
+                }}
+                value={null}
+                onUpdate={mockOnUpdate}
+            />
+        );
+    });
+
+    it('should display the value', async () => {
+        render(
+            <DynamicFormKwargInput
+                parameterName="**kwargs"
+                parameter={{
+                    type: null,
+                    description: 'test-description',
+                    default: null,
+                }}
+                value={{
+                    some_arg: 'abc',
+                    another_arg: 'def',
+                }}
+                onUpdate={mockOnUpdate}
+            />
+        );
+
+        expect(screen.getByText('some_arg')).toBeInTheDocument();
+        expect(screen.getByText('abc')).toBeInTheDocument();
+        expect(screen.getByText('another_arg')).toBeInTheDocument();
+        expect(screen.getByText('def')).toBeInTheDocument();
+    });
+
+    it('should update the table when a new kvp is added', async () => {
+        render(
+            <DynamicFormKwargInput
+                parameterName="**kwargs"
+                parameter={{
+                    type: null,
+                    description: 'test-description',
+                    default: null,
+                }}
+                value={{
+                    some_arg: 'abc',
+                    another_arg: 'def',
+                }}
+                onUpdate={mockOnUpdate}
+            />
+        );
+
+        const addMetadataRow = screen.getByTestId('trigger-add');
+        await userEvent.click(addMetadataRow);
+
+        expect(mockOnUpdate).toHaveBeenCalledWith({
+            '**kwargs': {
+                some_arg: 'abc',
+                another_arg: 'def',
+                'test-key': 'test-value',
+            },
+        });
+    });
+
+    it('should update the table when a row has been deleted', async () => {
+        render(
+            <DynamicFormKwargInput
+                parameterName="**kwargs"
+                parameter={{
+                    type: null,
+                    description: 'test-description',
+                    default: null,
+                }}
+                value={{
+                    'some-selected-id': 'abc',
+                    another_arg: 'def',
+                }}
+                onUpdate={mockOnUpdate}
+            />
+        );
+
+        await userEvent.click(screen.getAllByTestId('RemoveCircleIcon')[0]);
+        expect(mockOnUpdate).toBeCalledWith({
+            '**kwargs': {
+                another_arg: 'def',
+            },
+        });
+    });
+
+    it('should show the kwarg input without an advanced toggle', () => {
+        render(
+            <DynamicFormKwargInput
+                parameterName="**kwargs"
+                parameter={{
+                    type: null,
+                    description: 'test-description',
+                    default: null,
+                }}
+                value={{
+                    some_arg: 'abc',
+                    another_arg: 'def',
+                }}
+                onUpdate={mockOnUpdate}
+            />
+        );
+
+        expect(screen.queryByRole('button', { name: /advanced/i })).not.toBeInTheDocument();
+        expect(screen.getByTestId('trigger-add')).toBeVisible();
+        expect(screen.getByTestId('mock-table')).toBeVisible();
+    });
+});

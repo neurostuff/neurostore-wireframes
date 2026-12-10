@@ -1,0 +1,62 @@
+import { Box, Typography } from '@mui/material';
+import NeurosynthBreadcrumbs from 'components/NeurosynthBreadcrumbs';
+import StateHandlerComponent from 'components/StateHandlerComponent/StateHandlerComponent';
+import { useGetAnnotationById } from 'hooks';
+import EditAnnotationsContainer from 'pages/Annotations/components/EditAnnotationsContainer';
+import { useProjectExtractionAnnotationId, useProjectName } from 'stores/projects/ProjectStore';
+import { useParams } from 'react-router-dom';
+
+const AnnotationsPage = () => {
+    const { annotationId } = useParams<{ annotationId: string }>();
+    const annotationIdFromProject = useProjectExtractionAnnotationId();
+    const projectName = useProjectName();
+
+    const { projectId } = useParams<{ projectId: string }>();
+    const {
+        data,
+        isLoading: getAnnotationIsLoading,
+        isError,
+    } = useGetAnnotationById(annotationIdFromProject || annotationId);
+
+    return (
+        <Box sx={{ margin: '1rem 0' }}>
+            <StateHandlerComponent isLoading={getAnnotationIsLoading} isError={isError}>
+                <Box sx={{ marginBottom: '0.5rem' }}>
+                    <NeurosynthBreadcrumbs
+                        breadcrumbItems={[
+                            {
+                                text: 'Projects',
+                                link: '/projects',
+                                isCurrentPage: false,
+                            },
+                            {
+                                text: projectName || '',
+                                link: `/projects/${projectId}`,
+                                isCurrentPage: false,
+                            },
+                            {
+                                text: 'Extraction',
+                                link: `/projects/${projectId}/extraction`,
+                                isCurrentPage: false,
+                            },
+                            {
+                                text: 'Annotations',
+                                link: '',
+                                isCurrentPage: true,
+                            },
+                        ]}
+                    />
+                </Box>
+                <Box>
+                    <Typography variant="h5" gutterBottom>
+                        {data?.name}
+                    </Typography>
+                    <Typography sx={{ color: 'muted.main' }}>{data?.description || ''}</Typography>
+                </Box>
+                <EditAnnotationsContainer annotationId={annotationIdFromProject || annotationId} />
+            </StateHandlerComponent>
+        </Box>
+    );
+};
+
+export default AnnotationsPage;
