@@ -7,9 +7,10 @@
  * Two arguments it makes that none of the earlier variants do:
  * 1. Data stories are a destination, not the headline. They sit below the fold in a carousel,
  *    so they can grow without taking over the page.
- * 2. A group is a primary action plus alternatives, not a row of peers. "Create a
- *    meta-analysis" is one job with three routes to it, and saying which is manual and
- *    which is AI is the whole point of listing them together.
+ * 2. A group leads with its headline routes and lists the rest as alternatives, rather than
+ *    a flat row of peers. "Create a meta-analysis" is one job with two headline routes —
+ *    by hand in Compose, or with Synthesizer — and saying which is manual and which is AI
+ *    is the whole point of listing them together.
  *
  * No decorative imagery anywhere: the only image is the Neurosynth logo.
  */
@@ -69,7 +70,9 @@ const PrimaryAction: React.FC<{ destination: HubDestination }> = ({ destination 
                 {destination.blurb}
             </Typography>
             {destination.note && (
-                <Typography sx={{ fontSize: '0.76rem', color: destination.accent, marginTop: '0.45rem', fontWeight: 600 }}>
+                <Typography
+                    sx={{ fontSize: '0.76rem', color: destination.accent, marginTop: '0.45rem', fontWeight: 600 }}
+                >
                     {destination.note}
                 </Typography>
             )}
@@ -132,7 +135,9 @@ const V9SearchAndIntent = () => {
                         Neurosynth
                     </Typography>
                 </Box>
-                <Typography sx={{ fontSize: '1.05rem', color: 'text.secondary', marginTop: '0.3rem', marginBottom: '1.75rem' }}>
+                <Typography
+                    sx={{ fontSize: '1.05rem', color: 'text.secondary', marginTop: '0.3rem', marginBottom: '1.75rem' }}
+                >
                     Fifteen years of neuroimaging literature, already synthesised.
                 </Typography>
 
@@ -163,18 +168,34 @@ const V9SearchAndIntent = () => {
                             {section.title}
                         </Typography>
                         <Typography
-                            sx={{ fontSize: '0.84rem', color: 'text.secondary', lineHeight: 1.45, marginBottom: '0.9rem', minHeight: '2.5rem' }}
+                            sx={{
+                                fontSize: '0.84rem',
+                                color: 'text.secondary',
+                                lineHeight: 1.45,
+                                marginBottom: '0.9rem',
+                                minHeight: '2.5rem',
+                            }}
                         >
                             {section.subtitle}
                         </Typography>
 
-                        <PrimaryAction destination={section.primary} />
+                        {/* Headline routes: the section's primary, plus any child that asks for the
+                            same emphasis. Everything else stays a compact alternative row. */}
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                            {[section.primary, ...section.children.filter((child) => child.emphasis === 'primary')].map(
+                                (destination) => (
+                                    <PrimaryAction key={destination.id} destination={destination} />
+                                )
+                            )}
+                        </Box>
 
-                        {section.children.length > 0 && (
+                        {section.children.some((child) => child.emphasis !== 'primary') && (
                             <Box sx={{ marginTop: '0.75rem' }}>
-                                {section.children.map((child) => (
-                                    <SecondaryAction key={child.id} destination={child} />
-                                ))}
+                                {section.children
+                                    .filter((child) => child.emphasis !== 'primary')
+                                    .map((child) => (
+                                        <SecondaryAction key={child.id} destination={child} />
+                                    ))}
                             </Box>
                         )}
 
@@ -191,7 +212,14 @@ const V9SearchAndIntent = () => {
 
             {/* 3. Data stories last, as a carousel: present, scannable, and unable to take over the page. */}
             <Box sx={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: '2rem' }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.9rem' }}>
+                <Box
+                    sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        marginBottom: '0.9rem',
+                    }}
+                >
                     <Box>
                         <Typography sx={{ fontSize: '1.08rem', fontWeight: 800 }}>Featured data stories</Typography>
                         <Typography sx={{ fontSize: '0.85rem', color: 'text.secondary' }}>

@@ -50,9 +50,54 @@ const ON_DARK: Record<string, string> = {
 
 const tint = (destination: HubDestination) => ON_DARK[destination.id] ?? '#ffffff';
 
+/** A headline route, as a filled tile. Colour comes from the destination, not the column. */
+const HeadlineTile: React.FC<{ destination: HubDestination }> = ({ destination }) => {
+    const navigate = useNavigate();
+    const accent = tint(destination);
+
+    return (
+        <Box
+            onClick={() => destination.href && navigate(destination.href)}
+            sx={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '0.65rem',
+                padding: '0.8rem 0.85rem',
+                borderRadius: '10px',
+                backgroundColor: `${accent}1f`,
+                border: `1px solid ${accent}3d`,
+                cursor: destination.href ? 'pointer' : 'default',
+                transition: 'background-color 140ms, border-color 140ms',
+                '&:hover': { backgroundColor: `${accent}33`, borderColor: `${accent}70` },
+            }}
+        >
+            <Box sx={{ color: accent, display: 'flex', paddingTop: '1px' }}>
+                <DestinationIcon icon={destination.icon} fontSize="small" />
+            </Box>
+            <Box sx={{ minWidth: 0 }}>
+                <Typography
+                    sx={{ color: 'primary.contrastText', fontWeight: 700, fontSize: '0.85rem', lineHeight: 1.35 }}
+                >
+                    {destination.label}
+                </Typography>
+                <Typography
+                    sx={{
+                        color: 'rgba(255,255,255,0.72)',
+                        fontSize: '0.75rem',
+                        lineHeight: 1.45,
+                        marginTop: '0.15rem',
+                    }}
+                >
+                    {destination.short}
+                </Typography>
+            </Box>
+        </Box>
+    );
+};
+
 /**
  * One intent, in a third of the left column. Narrow enough that every line has to earn its
- * place: a heading, the primary action, and its alternatives as single rows.
+ * place: a heading, the headline routes, and the alternatives as single rows.
  */
 const HeroColumn: React.FC<{ section: (typeof HUB_SECTIONS)[number] }> = ({ section }) => {
     const navigate = useNavigate();
@@ -78,93 +123,70 @@ const HeroColumn: React.FC<{ section: (typeof HUB_SECTIONS)[number] }> = ({ sect
                 {section.title}
             </Typography>
 
-            <Box
-                onClick={() => go(section.primary)}
-                sx={{
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    gap: '0.65rem',
-                    padding: '0.8rem 0.85rem',
-                    borderRadius: '10px',
-                    backgroundColor: `${accent}1f`,
-                    border: `1px solid ${accent}3d`,
-                    cursor: section.primary.href ? 'pointer' : 'default',
-                    transition: 'background-color 140ms, border-color 140ms',
-                    '&:hover': { backgroundColor: `${accent}33`, borderColor: `${accent}70` },
-                }}
-            >
-                <Box sx={{ color: accent, display: 'flex', paddingTop: '1px' }}>
-                    <DestinationIcon icon={section.primary.icon} fontSize="small" />
-                </Box>
-                <Box sx={{ minWidth: 0 }}>
-                    <Typography
-                        sx={{ color: 'primary.contrastText', fontWeight: 700, fontSize: '0.85rem', lineHeight: 1.35 }}
-                    >
-                        {section.primary.label}
-                    </Typography>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255,255,255,0.72)',
-                            fontSize: '0.75rem',
-                            lineHeight: 1.45,
-                            marginTop: '0.15rem',
-                        }}
-                    >
-                        {section.primary.short}
-                    </Typography>
-                </Box>
+            {/* Every headline route of this intent, one tile each: the section's own primary plus
+                any child that asks for the same emphasis. One grid row, however many tiles. */}
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                {[section.primary, ...section.children.filter((child) => child.emphasis === 'primary')].map(
+                    (destination) => (
+                        <HeadlineTile key={destination.id} destination={destination} />
+                    )
+                )}
             </Box>
 
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-                {section.children.map((child) => {
-                    const childAccent = tint(child);
-                    return (
-                        <Box
-                            key={child.id}
-                            onClick={() => go(child)}
-                            sx={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '0.55rem',
-                                padding: '0.45rem 0.6rem',
-                                borderRadius: '8px',
-                                cursor: child.href ? 'pointer' : 'default',
-                                transition: 'background-color 140ms',
-                                '&:hover': child.href ? { backgroundColor: 'rgba(255,255,255,0.09)' } : undefined,
-                            }}
-                        >
-                            <Box sx={{ color: child.href ? childAccent : 'rgba(255,255,255,0.4)', display: 'flex' }}>
-                                <DestinationIcon icon={child.icon} fontSize="small" />
-                            </Box>
-                            <Typography
+                {section.children
+                    .filter((child) => child.emphasis !== 'primary')
+                    .map((child) => {
+                        const childAccent = tint(child);
+                        return (
+                            <Box
+                                key={child.id}
+                                onClick={() => go(child)}
                                 sx={{
-                                    color: child.href ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.6)',
-                                    fontSize: '0.79rem',
-                                    lineHeight: 1.35,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '0.55rem',
+                                    padding: '0.45rem 0.6rem',
+                                    borderRadius: '8px',
+                                    cursor: child.href ? 'pointer' : 'default',
+                                    transition: 'background-color 140ms',
+                                    '&:hover': child.href ? { backgroundColor: 'rgba(255,255,255,0.09)' } : undefined,
                                 }}
                             >
-                                {child.label}
-                            </Typography>
-                            {child.tag === 'AI' && (
                                 <Box
+                                    sx={{ color: child.href ? childAccent : 'rgba(255,255,255,0.4)', display: 'flex' }}
+                                >
+                                    <DestinationIcon icon={child.icon} fontSize="small" />
+                                </Box>
+                                <Typography
                                     sx={{
-                                        paddingX: '0.35rem',
-                                        borderRadius: '999px',
-                                        backgroundColor: `${childAccent}2e`,
-                                        color: childAccent,
-                                        fontSize: '0.58rem',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.06em',
-                                        lineHeight: '15px',
+                                        color: child.href ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.6)',
+                                        fontSize: '0.79rem',
+                                        lineHeight: 1.35,
                                     }}
                                 >
-                                    AI
-                                </Box>
-                            )}
-                            {!child.href && <ComingSoonTag tone="dark" />}
-                        </Box>
-                    );
-                })}
+                                    {child.label}
+                                </Typography>
+                                {child.tag === 'AI' && (
+                                    <Box
+                                        sx={{
+                                            paddingX: '0.35rem',
+                                            borderRadius: '999px',
+                                            backgroundColor: `${childAccent}2e`,
+                                            color: childAccent,
+                                            fontSize: '0.58rem',
+                                            fontWeight: 800,
+                                            letterSpacing: '0.06em',
+                                            lineHeight: '15px',
+                                        }}
+                                    >
+                                        AI
+                                    </Box>
+                                )}
+                                {!child.href && <ComingSoonTag tone="dark" />}
+                            </Box>
+                        );
+                    })}
             </Box>
         </>
     );
