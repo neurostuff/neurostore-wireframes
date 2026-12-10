@@ -156,25 +156,12 @@ const composeManual: HubDestination = {
 
 const composeWithAgent: HubDestination = {
     id: 'compose-agent',
-    label: 'Build one with your agent',
+    label: 'Build one with Synthesizer',
     blurb: 'Install the Neurosynth plugin and drive the same workflow from the AI agent you already use.',
     short: 'Our plugin, your agent',
     href: '/agents',
     emphasis: 'primary',
     accent: '#c1446b',
-    icon: 'agent',
-    tag: 'AI',
-};
-
-const autoNima: HubDestination = {
-    id: 'auto-nima',
-    label: 'autoNIMA',
-    blurb: 'Name a question and have the whole meta-analysis assembled and run for you, hands off.',
-    short: 'Fully automated, hands off',
-    href: null,
-    emphasis: 'secondary',
-    note: 'Working name — scope not settled',
-    accent: '#6a7fdb',
     icon: 'agent',
     tag: 'AI',
 };
@@ -192,7 +179,7 @@ export const HUB_SECTIONS: HubSection[] = [
         title: 'Create a meta-analysis',
         subtitle: 'Your own studies, your own question — by hand or with an agent.',
         primary: composeManual,
-        children: [composeWithAgent, autoNima],
+        children: [composeWithAgent],
     },
     {
         id: 'data-stories',

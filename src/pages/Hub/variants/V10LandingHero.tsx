@@ -45,7 +45,6 @@ const ON_DARK: Record<string, string> = {
     decode: '#6fe3c4',
     'compose-manual': '#ffc27a',
     'compose-agent': '#ff9fb8',
-    'auto-nima': '#b9c2ff',
     'data-stories': '#d0b8ff',
 };
 
